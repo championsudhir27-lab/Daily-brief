@@ -463,6 +463,9 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
   .masthead__title{padding-top:14px;}
 }
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a63d1f">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div class="wrap">
@@ -1181,6 +1184,13 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
     });
   });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

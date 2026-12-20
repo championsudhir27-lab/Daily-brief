@@ -1,0 +1,16 @@
+{
+  "name": "The Policy Brief",
+  "short_name": "Daily Brief",
+  "description": "A visual daily brief across politics, policy, schemes, PIB, pharma, life sciences, the Constitution, and science and technology.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f2ea",
+  "theme_color": "#a63d1f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

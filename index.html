@@ -465,6 +465,23 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
   .masthead__rules{flex-wrap:wrap;gap:4px 14px;}
   .masthead__title{padding-top:14px;}
 }
+
+/* ---------- Search box ---------- */
+.searchbox{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.searchbox input{
+  font-family:var(--font-body);font-size:12.5px;
+  padding:6px 12px;border-radius:20px;
+  border:1px solid var(--border-bright);background:var(--surface);
+  color:var(--text);min-width:200px;outline:none;
+}
+.searchbox input:focus{border-color:var(--accent);}
+.searchbox__count{font-family:var(--font-mono);font-size:9.5px;color:var(--text-faint);white-space:nowrap;}
+.searchbox__web{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);border-bottom:none;white-space:nowrap;}
+.searchbox__web:hover{color:var(--accent);}
+@media (max-width:1000px){
+  .searchbox{width:100%;margin-left:0;order:99;}
+  .searchbox input{flex:1;min-width:0;}
+}
 </style></head>
 <body>
 <div class="wrap">
@@ -501,7 +518,22 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
         </section>
 
-<section class="beat-section" data-beat="s1">
+<div class="filterbar" role="group" aria-label="Filter and search">
+      <span class="filterbar__lab">Filter</span>
+      <button class="chip" data-filter="all" aria-pressed="true">All beats</button>
+      <button class="chip" data-filter="politics" aria-pressed="false">Parliament</button>
+      <button class="chip" data-filter="policy" aria-pressed="false">Policy &amp; PIB</button>
+      <button class="chip" data-filter="pharma" aria-pressed="false">Pharma</button>
+      <button class="chip" data-filter="constitution" aria-pressed="false">Constitution</button>
+      <button class="chip" data-filter="scitech" aria-pressed="false">Science</button>
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="Search this brief" autocomplete="off" aria-label="Search this brief">
+        <span id="qcount" class="searchbox__count"></span>
+        <a id="qweb" class="searchbox__web" href="https://www.google.com/search?tbm=nws&amp;q=India+news" target="_blank" rel="noopener">Search the web</a>
+      </div>
+    </div>
+
+    <section class="beat-section" data-beat="politics">
       <div class="sec-head" id="s1">
         <span class="sec-head__num">1</span>
         <h2 class="sec-head__title">Parliament &amp; Politics</h2>
@@ -509,7 +541,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
       <p class="sec-intro"><strong>Two</strong> items are new since the 17:00 edition, both from <strong>The Hindu</strong>&rsquo;s live blog: at <strong>5:25 p.m.</strong> the <strong>Rajya Sabha</strong> was adjourned for the day and will reconvene on <strong>Monday, 28 December</strong>, and at <strong>5:36 p.m.</strong> <strong>DMK</strong>&rsquo;s <strong>Tiruchi Siva</strong> asked that transgender women be included in the <strong>33%</strong> women&rsquo;s reservation. The <strong>&#8377;88,153 crore</strong> fuel loss reply, the <strong>11 airlines</strong> reply, the <strong>Lok Sabha</strong>&rsquo;s passage of the three <strong>GST (Amendment) Bills</strong>, the reference of the <strong>Banking Corporate Governance Reforms Bill</strong> to a standing committee and the <strong>Sacred Bond (Parent Care Leave) Bill</strong> debate carry their earlier times.</p>
       <div class="feed">
-<article class="story story--lead reveal" data-topic="beat">
+<article class="story story--lead reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--gold">House adjourned</span>
             <span class="story__date">24 Dec 2026</span>
@@ -522,7 +554,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 5:25 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--plum">Women&rsquo;s quota</span>
             <span class="story__date">24 Dec 2026</span>
@@ -535,7 +567,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 5:36 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--gold">Fuel pricing</span>
             <span class="story__date">24 Dec 2026</span>
@@ -548,7 +580,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 4:43 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--teal">Civil aviation</span>
             <span class="story__date">24 Dec 2026</span>
@@ -561,7 +593,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 4:18 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--gold">GST Bills</span>
             <span class="story__date">24 Dec 2026</span>
@@ -574,7 +606,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 3:53 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--slate">Banking</span>
             <span class="story__date">24 Dec 2026</span>
@@ -587,7 +619,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece">The Hindu, live, 24 Dec 2026, 1:22 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="politics">
           <div class="story__meta">
             <span class="tag tag--plum">Private members</span>
             <span class="story__date">24 Dec 2026</span>
@@ -603,7 +635,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
 
     </section>
-<section class="beat-section" data-beat="s2">
+<section class="beat-section" data-beat="policy">
       <div class="sec-head" id="s2">
         <span class="sec-head__num">2</span>
         <h2 class="sec-head__title">Policy, Schemes &amp; PIB</h2>
@@ -611,7 +643,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
       <p class="sec-intro"><strong>Three</strong> items are new since the 17:00 edition: at <strong>5:15 p.m.</strong> the <strong>Ministry of Steel</strong>&rsquo;s November review put crude steel output at <strong>14.4 million tonnes</strong>, up <strong>5.0%</strong>; at <strong>5:19 p.m.</strong> the <strong>Ministry of Tribal Affairs</strong> marked the lifting of about <strong>50 crore</strong> people out of poverty; and <strong>Mint</strong> reported at <strong>5:18 p.m.</strong> a <strong>$72 per 1,000 units</strong> anti-dumping duty on mobile covers from <strong>China</strong>. The <strong>CCEA</strong>&rsquo;s <strong>NH-65</strong> and <strong>Odisha</strong> rail approvals, the <strong>India Post Payments Bank</strong> release and the <strong>Jal Jeevan Mission</strong> reply carry their earlier times.</p>
       <div class="feed">
-<article class="story story--lead reveal" data-topic="beat">
+<article class="story story--lead reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--gold">Steel output</span>
             <span class="story__date">24 Dec 2026</span>
@@ -624,7 +656,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354775">PIB, 24 Dec 2026, 5:15 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--teal">Poverty reduction</span>
             <span class="story__date">24 Dec 2026</span>
@@ -637,7 +669,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354781">PIB, 24 Dec 2026, 5:19 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--slate">Anti-dumping</span>
             <span class="story__date">24 Dec 2026</span>
@@ -650,7 +682,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.livemint.com/technology/your-next-mobile-phone-cover-could-cost-6-more-why-centre-slapped-72-anti-dumping-duty-on-chinese-cases-11798110736765.html">Mint, 24 Dec 2026, 5:18 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--gold">CCEA</span>
             <span class="story__date">24 Dec 2026</span>
@@ -663,7 +695,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354581">PIB, 24 Dec 2026, 3:22 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--teal">Railways</span>
             <span class="story__date">24 Dec 2026</span>
@@ -676,7 +708,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354585">PIB, 24 Dec 2026, 3:25 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--teal">Direct benefit transfer</span>
             <span class="story__date">24 Dec 2026</span>
@@ -689,7 +721,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354658">PIB, 24 Dec 2026, 4:10 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="policy">
           <div class="story__meta">
             <span class="tag tag--gold">Drinking water</span>
             <span class="story__date">24 Dec 2026</span>
@@ -871,7 +903,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
         </table></div>
 
     </section>
-<section class="beat-section" data-beat="s3">
+<section class="beat-section" data-beat="pharma">
       <div class="sec-head" id="s3">
         <span class="sec-head__num">3</span>
         <h2 class="sec-head__title">Pharma &amp; Life Sciences</h2>
@@ -879,7 +911,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
       <p class="sec-intro"><strong>One</strong> item is new since the 17:00 edition: <strong>ETPharma</strong> reported at <strong>5:09 p.m.</strong> that the <strong>Federation of Pharma Entrepreneurs</strong> has asked the Union Health Secretary to relax parts of the revised <strong>Schedule M</strong> and to make the export <strong>NOC</strong> requirement risk-based. <strong>Express Pharma</strong> has published nothing new since <strong>23 December</strong>, so the remaining items carry their earlier times.</p>
       <div class="feed">
-<article class="story story--lead reveal" data-topic="beat">
+<article class="story story--lead reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--teal">Schedule M</span>
             <span class="story__date">24 Dec 2026</span>
@@ -892,7 +924,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://pharma.economictimes.indiatimes.com/news/pharma-industry/pharma-msmes-push-for-relaxation-in-manufacturing-standards-export-approvals/137013469">ETPharma, 24 Dec 2026, 5:09 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--teal">Radioisotopes</span>
             <span class="story__date">24 Dec 2026</span>
@@ -905,7 +937,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354692">PIB, 24 Dec 2026, 4:30 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--plum">Cancer research</span>
             <span class="story__date">24 Dec 2026</span>
@@ -918,7 +950,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354524">PIB, 24 Dec 2026, 2:25 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--gold">Peptides</span>
             <span class="story__date">24 Dec 2026</span>
@@ -931,7 +963,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://pharma.economictimes.indiatimes.com/news/pharma-industry/us-finalizes-policy-easing-curbs-on-compounding-of-unapproved-peptides/137009002">ETPharma (Reuters), 24 Dec 2026, 2:25 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--slate">Health research</span>
             <span class="story__date">24 Dec 2026</span>
@@ -944,7 +976,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://pharma.economictimes.indiatimes.com/news/policy-and-regulations/centre-plans-watchdog-for-ethical-medical-research/137000584">ETPharma, 24 Dec 2026, 7:42 a.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="pharma">
           <div class="story__meta">
             <span class="tag tag--teal">Drug pricing</span>
             <span class="story__date">23 Dec 2026</span>
@@ -960,7 +992,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
 
     </section>
-<section class="beat-section" data-beat="s4">
+<section class="beat-section" data-beat="constitution">
       <div class="sec-head" id="s4">
         <span class="sec-head__num">4</span>
         <h2 class="sec-head__title">Constitution &amp; Courts</h2>
@@ -968,7 +1000,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
       <p class="sec-intro"><strong>One</strong> item is new since the 17:00 edition: <strong>The Hindu</strong>&rsquo;s report, published at <strong>1:39 p.m.</strong> and updated at <strong>5:28 p.m.</strong>, that a <strong>Supreme Court</strong> Special Bench headed by <strong>Justice P.S. Narasimha</strong> stayed the <strong>Madras High Court</strong>&rsquo;s order to demolish <strong>245</strong> houses at <strong>Kolathur</strong>. The <strong>Calcutta</strong>, <strong>Telangana</strong>, <strong>Punjab and Haryana</strong>, <strong>Allahabad</strong> and <strong>Bombay</strong> High Court orders carry their earlier times.</p>
       <div class="feed">
-<article class="story story--lead reveal" data-topic="beat">
+<article class="story story--lead reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--slate">Demolition</span>
             <span class="story__date">24 Dec 2026</span>
@@ -981,7 +1013,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.thehindu.com/news/national/demolition-of-encroachments-in-kolathur-supreme-court-stays-madras-high-court-order/article71852083.ece">The Hindu, 24 Dec 2026, 1:39 p.m., updated 5:28 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--gold">High Court</span>
             <span class="story__date">24 Dec 2026</span>
@@ -994,7 +1026,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.barandbench.com/news/calcutta-high-court-orders-fresh-security-review-for-tmc-mp-abhishek-banerjee-orders-y-category-security-for-now">Bar &amp; Bench, 24 Dec 2026</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--slate">Right to information</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1007,7 +1039,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.barandbench.com/news/litigation/telangana-high-court-directs-state-to-make-right-to-information-portal-fully-operational">Bar &amp; Bench, 24 Dec 2026</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--gold">High Court</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1020,7 +1052,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.barandbench.com/news/punjab-haryana-high-court-stays-aap-governments-financial-assistance-scheme-for-women">Bar &amp; Bench, 24 Dec 2026, 9:40 a.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--gold">Reservation</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1033,7 +1065,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.barandbench.com/news/litigation/reservation-row-allahabad-high-court-sets-aside-judgments-quashing-pcs-2024-final-result-pcs-2025-apo-2025-prelims">Bar &amp; Bench, 24 Dec 2026</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="constitution">
           <div class="story__meta">
             <span class="tag tag--slate">Practice and procedure</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1049,7 +1081,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
 
     </section>
-<section class="beat-section" data-beat="s5">
+<section class="beat-section" data-beat="scitech">
       <div class="sec-head" id="s5">
         <span class="sec-head__num">5</span>
         <h2 class="sec-head__title">Science &amp; Technology</h2>
@@ -1057,7 +1089,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
       <p class="sec-intro"><strong>Nothing new</strong> has been published since the 17:00 edition: <strong>ISRO</strong>&rsquo;s site still carries the <strong>4 December</strong> <strong>GSLV-F18/NVS-03</strong> update and <strong>PIB</strong> posted no science or space release after <strong>5:00 p.m.</strong> The beat therefore carries its six most recent verified items with their original dates and times.</p>
       <div class="feed">
-<article class="story story--lead reveal" data-topic="beat">
+<article class="story story--lead reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--gold">Astronomy</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1070,7 +1102,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354687">PIB, 24 Dec 2026, 4:28 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--gold">Human spaceflight</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1083,7 +1115,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.livemint.com/science/news/gaganyaan-mission-rs-6-709-crore-spent-so-far-when-will-india-send-astronauts-to-space-centre-reveals-timeline-11798104610317.html">Mint, 24 Dec 2026, 3:20 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--gold">Deep ocean</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1096,7 +1128,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354537">PIB, 24 Dec 2026, 2:28 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--gold">Space economy</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1109,7 +1141,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354541">PIB, 24 Dec 2026, 2:35 p.m.</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--slate">Supercomputing</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1122,7 +1154,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
           </div>
           <div class="story__src">Source: <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2354376">PIB, 24 Dec 2026</a></div>
         </article>
-<article class="story reveal" data-topic="beat">
+<article class="story reveal" data-topic="scitech">
           <div class="story__meta">
             <span class="tag tag--teal">Small reactors</span>
             <span class="story__date">24 Dec 2026</span>
@@ -1138,7 +1170,7 @@ details.method[open] summary{border-bottom:1px solid var(--border);}
       </div>
 
     </section>
-<section class="beat-section" data-beat="timeline">
+<section class="beat-section" data-beat="static">
       <div class="sec-head" id="s6">
         <span class="sec-head__num">06</span>
         <h2 class="sec-head__title">The next seven days</h2>
@@ -1355,6 +1387,56 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var count = document.getElementById('qcount');
+  var web = document.getElementById('qweb');
+  if (!input) return;
+
+  var state = { topic: 'all', q: '' };
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.story[data-topic]'));
+  var rows  = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.beat-section[data-beat]'));
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    cards.forEach(function (c) {
+      var okTopic = state.topic === 'all' || c.dataset.topic === state.topic;
+      var okQ = !q || c.textContent.toLowerCase().indexOf(q) > -1;
+      c.classList.toggle('is-hidden', !(okTopic && okQ));
+    });
+    rows.forEach(function (r) {
+      r.classList.toggle('is-hidden', !!q && r.textContent.toLowerCase().indexOf(q) === -1);
+    });
+    sections.forEach(function (sec) {
+      if (sec.dataset.beat === 'static') { sec.classList.remove('is-hidden'); return; }
+      var anyCard = sec.querySelector('.story[data-topic]:not(.is-hidden)');
+      var anyRow  = sec.querySelector('tbody tr:not(.is-hidden)');
+      sec.classList.toggle('is-hidden', !anyCard && !anyRow);
+    });
+    var n = cards.filter(function (c) { return !c.classList.contains('is-hidden'); }).length;
+    count.textContent = q ? (n + (n === 1 ? ' match' : ' matches')) : '';
+    if (web) web.href = 'https://www.google.com/search?tbm=nws&q=' + encodeURIComponent(q || 'India news');
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      state.topic = chip.dataset.filter;
+      apply();
+    });
+  });
+
+  input.addEventListener('input', function () { state.q = input.value; apply(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && input.value.trim()) window.open(web.href, '_blank', 'noopener');
+  });
+  apply();
+})();
 </script>
 </body>
 </html>

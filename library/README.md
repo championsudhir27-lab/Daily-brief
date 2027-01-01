@@ -3,7 +3,9 @@
 A searchable, public library of **open-access research on Indian public policy**: working papers, policy briefs,
 journal articles, government reports and PhD theses. Every record links to the original source; nothing is hosted here.
 
-**Live site:** https://championsudhir27-lab.github.io/india-policy-library/
+**Live site:** https://championsudhir27-lab.github.io/Daily-brief/library/
+
+**Code:** https://github.com/championsudhir27-lab/Daily-brief/tree/Main/library
 
 ## What is in it
 
